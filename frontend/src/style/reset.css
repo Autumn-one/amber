@@ -1,0 +1,153 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+}
+
+button, input, select, textarea { font-family: inherit; }
+button:focus-visible, summary:focus-visible, input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
+
+:root {
+    --primary: #985000;
+    --primary-dark: #773900;
+    --primary-light: #fff0d2;
+    --accent: #ffb52a;
+    --accent-hover: #f8a817;
+    --accent-ink: #342106;
+    --focus-ring: rgb(234 151 24 / 21%);
+    --secondary: #656974;
+    --border: #dcdde1;
+    --divider: #eaeaec;
+    --bg-main: #f7f7f8;
+    --bg-card: #ffffff;
+    --bg-hover: #efeff1;
+    --text-main: #22242b;
+    --text-secondary: #505460;
+    --text-light: #6b6e79;
+
+    --success: #168361;
+    --success-light: #d1fae5;
+    --warning: #a46000;
+    --warning-light: #fef3c7;
+    --danger: #c63c39;
+    --danger-light: #fee2e2;
+    --info: #05758c;
+    --info-light: #cffafe;
+    --purple: #7246c2;
+    --purple-light: #ede9fe;
+    --pink: #b53877;
+    --pink-light: #fce7f3;
+}
+
+/* 暗色主题 */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --primary: #ffc466;
+    --primary-dark: #ffd796;
+    --primary-light: #483720;
+    --secondary: #a6adba;
+    --border: #42454f;
+    --divider: #343740;
+    --bg-main: #1a1b21;
+    --bg-card: #22242b;
+    --bg-hover: #30323b;
+    --text-main: #f4f4f6;
+    --text-secondary: #ced0d8;
+    --text-light: #a1a5b1;
+
+    --success: #34d399;
+    --success-light: rgba(16, 185, 129, 0.15);
+    --warning: #fbbf24;
+    --warning-light: rgba(245, 158, 11, 0.15);
+    --danger: #f87171;
+    --danger-light: rgba(239, 68, 68, 0.15);
+    --info: #22d3ee;
+    --info-light: rgba(6, 182, 212, 0.15);
+    --purple: #a78bfa;
+    --purple-light: rgba(139, 92, 246, 0.15);
+    --pink: #f472b6;
+    --pink-light: rgba(236, 72, 153, 0.15);
+}
+
+/* 浮层也挂载在根节点，和桌面窗口共用主题。 */
+:root, [data-theme="dark"] {
+    --el-color-primary: var(--primary);
+    --el-color-primary-light-3: color-mix(in srgb, var(--primary) 75%, var(--bg-card));
+    --el-color-primary-light-5: color-mix(in srgb, var(--primary) 50%, var(--bg-card));
+    --el-color-primary-light-7: color-mix(in srgb, var(--primary) 35%, var(--bg-card));
+    --el-color-primary-light-8: color-mix(in srgb, var(--primary) 25%, var(--bg-card));
+    --el-color-primary-light-9: var(--primary-light);
+    --el-color-primary-dark-2: var(--primary-dark);
+    --el-text-color-primary: var(--text-main);
+    --el-text-color-regular: var(--text-secondary);
+    --el-text-color-secondary: var(--text-light);
+    --el-text-color-placeholder: var(--text-light);
+    --el-border-color: var(--border);
+    --el-border-color-light: var(--divider);
+    --el-border-color-lighter: var(--divider);
+    --el-fill-color: var(--bg-hover);
+    --el-fill-color-light: var(--bg-hover);
+    --el-fill-color-lighter: var(--bg-main);
+    --el-fill-color-blank: var(--bg-card);
+    --el-bg-color: var(--bg-card);
+    --el-bg-color-overlay: var(--bg-card);
+}
+
+.el-table {
+    --el-table-bg-color: var(--bg-card);
+    --el-table-tr-bg-color: var(--bg-card);
+    --el-table-header-bg-color: var(--bg-main);
+    --el-table-row-hover-bg-color: var(--bg-hover);
+    --el-table-border-color: var(--divider);
+    --el-table-text-color: var(--text-main);
+    --el-table-header-text-color: var(--text-secondary);
+}
+
+[data-theme="dark"] .el-loading-mask {
+    background-color: rgba(17, 24, 39, 0.8);
+}
+
+[data-theme="dark"] .el-message-box {
+    --el-messagebox-title-color: var(--text-main);
+    --el-messagebox-content-color: var(--text-secondary);
+    background-color: var(--bg-card);
+    border-color: var(--border);
+}
+
+.el-button--primary:not(.is-link, .is-text, .is-plain) {
+    --el-button-bg-color: var(--accent);
+    --el-button-border-color: var(--accent);
+    --el-button-text-color: var(--accent-ink);
+    --el-button-hover-bg-color: var(--accent-hover);
+    --el-button-hover-border-color: var(--accent-hover);
+    --el-button-hover-text-color: var(--accent-ink);
+}
+
+[data-theme="dark"] .el-checkbox {
+    --el-checkbox-checked-icon-color: var(--accent-ink);
+}
+
+/* 可搜索的下拉框将输入层叠在选中值上方，需要保留透明背景。 */
+[data-theme="dark"] input:where(:not(.el-select__input)),
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] select option {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}

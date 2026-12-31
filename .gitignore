@@ -1,0 +1,91 @@
+# Build cache (incremental build stamps)
+.build-cache/
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+build/staging/
+dist/
+release/
+.dist.new/
+.dist.old/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+env/
+
+# Node.js
+node_modules/
+frontend/node_modules/
+frontend/dist/
+telemetry-server/bin/
+telemetry-server/data/
+telemetry-server/amber-telemetry
+telemetry-server/amber-telemetry.exe
+# Obsolete credential file; ignored permanently to prevent accidental disclosure.
+maidian.json
+oneinstall.json
+tools/**/bin/
+tools/**/obj/
+tools/Amber.ReleaseManager/publish/
+release-manager-settings.json
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Local credentials and developer tooling
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+/.gemini/
+/.ai-debate/
+/agent-tools/
+/mcps/
+/terminals/
+/PyInstaller
+
+# Local archives, reference checkouts and workstation reviews
+/csharp/
+/迁移任务交接文档.md
+/docs/espanso-dev/
+/docs/pywebview-master/
+/docs/website-main/
+/docs/代码审查报告-*.md
+/docs/核心功能审查-*.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings (keep .mcp.json for sharing with team)
+.claude/settings.local.json
+### Example user template template
+### Example user template
+
+# IntelliJ project files
+.idea
+*.iml
+out
+gen
+/frontend/public/fontawesome-free-6.7.2-web/
+
+# Windows console redirection / device name artifacts (common when running scripts with > nul)
+nul
+NUL
+nul.txt

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Amber</title>
+  <desc id="desc">A faceted amber crystal containing three expanding text lines and an arrow.</desc>
+  <polygon fill="#F59E0B" points="512,64 858,256 900,650 680,920 344,920 124,650 166,256"/>
+  <polygon fill="#FBBF24" points="512,64 858,256 620,442 166,256"/>
+  <polygon fill="#B45309" points="620,442 900,650 680,920 512,700"/>
+  <polygon fill="#FFF8E7" points="282,306 486,306 530,374 246,374"/>
+  <polygon fill="#FFF8E7" points="246,438 584,438 628,506 210,506"/>
+  <polygon fill="#FFF8E7" points="210,570 680,570 724,638 174,638"/>
+  <polygon fill="#FFF8E7" points="610,270 824,484 610,698 610,594 720,484 610,374"/>
+</svg>

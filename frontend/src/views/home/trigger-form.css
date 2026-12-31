@@ -1,0 +1,139 @@
+/* 编辑窗口和快速添加窗口共用的表单控件 */
+.form-view-toggle, .output-mode-options {
+    display: grid;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 8px;
+    background: var(--bg-hover);
+}
+.form-view-toggle {
+    width: 148px;
+    margin-left: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-shrink: 0;
+}
+.output-mode-options {
+    width: min(250px, 100%);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.form-view-option, .output-mode-option {
+    min-width: 0;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.form-view-option:hover:not(:disabled), .output-mode-option:hover { color: var(--primary); }
+.form-view-option.active, .output-mode-option.active {
+    background: var(--bg-card);
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+.form-view-option:disabled { opacity: 0.5; cursor: not-allowed; }
+.output-mode-option input, .mode-tabs input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.output-mode-option:focus-within, .mode-tabs label:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+.output-mode-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+.mode-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+.mode-tabs label {
+    padding: 5px 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+.mode-tabs label:hover { background: var(--bg-hover); }
+.mode-tabs label.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+}
+.section-card {
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+}
+.section-card.simple-primary-section { padding: 0; border: none; margin-bottom: 18px; }
+.section-card.simple-output-section.simple-primary-section { margin-bottom: 0; }
+.section-title-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+.section-title-row > i { font-size: 13px; color: var(--text-secondary); }
+details:not([open]) > .section-title-row { margin-bottom: 0; }
+details > summary.section-title-row::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-left: auto;
+    border-right: 1.5px solid var(--text-secondary);
+    border-bottom: 1.5px solid var(--text-secondary);
+    transform: rotate(45deg);
+}
+details[open] > summary.section-title-row::after { transform: rotate(225deg); }
+.simple-view .form-control {
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 9px 12px;
+    color: var(--text-main);
+}
+.simple-view .form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.simple-view .form-control::placeholder { color: var(--text-light); }
+.simple-output-section :deep(.CodeMirror-scroll) { min-height: 165px; }
+.simple-view :deep(.CodeMirror-scroll) { min-height: var(--output-height); }
+.simple-view :deep(.CodeMirror) { max-height: var(--output-height); }
+.draft-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 8px;
+}
+.draft-banner :deep(.el-button:first-of-type) { margin-left: auto; }
+@media (max-width: 420px) {
+    .output-mode-row { align-items: stretch; flex-direction: column; gap: 6px; }
+    .output-mode-options { width: 100%; }
+    .mode-tabs label { padding: 4px 7px; }
+}

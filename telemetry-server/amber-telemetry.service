@@ -1,0 +1,26 @@
+[Unit]
+Description=Amber telemetry collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=amber-telemetry
+StateDirectoryMode=0750
+EnvironmentFile=-/etc/amber-telemetry.env
+ExecStart=/usr/local/bin/amber-telemetry serve
+Restart=on-failure
+RestartSec=2
+UMask=0077
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectSystem=strict
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

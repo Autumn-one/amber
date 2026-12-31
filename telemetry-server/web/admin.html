@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设备 - Amber 遥测</title>
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">A</div>
+      <div>
+        <h1>Amber 遥测</h1>
+        <p><span class="status-dot"></span>服务在线</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="refresh-button">刷新</button>
+      <a class="button-link" href="/admin/api/export">下载数据库</a>
+      <form method="post" action="/admin/logout">
+        <button type="submit">退出</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary-band" aria-label="设备概览">
+      <div>
+        <span>设备总数</span>
+        <strong id="total-devices">-</strong>
+      </div>
+      <div>
+        <span>当前活跃设备</span>
+        <strong id="active-devices">-</strong>
+      </div>
+    </section>
+
+    <section class="table-section" aria-labelledby="devices-heading">
+      <div class="table-heading table-heading-with-search">
+        <div class="heading-copy">
+          <h2 id="devices-heading">设备</h2>
+          <span id="result-count" aria-live="polite">加载中</span>
+        </div>
+        <div class="search-controls">
+          <label for="machine-filter">
+            <span class="visually-hidden">搜索设备</span>
+            <input id="machine-filter" type="search" placeholder="搜索机器码" autocomplete="off">
+          </label>
+          <button type="button" id="clear-filters">清除</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="device-table">
+          <thead>
+            <tr>
+              <th>设备</th>
+              <th>版本</th>
+              <th>最新状态</th>
+              <th>累计运行时间</th>
+              <th><span class="visually-hidden">操作</span></th>
+            </tr>
+          </thead>
+          <tbody id="device-rows"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-state" hidden>暂无设备</div>
+      <nav class="pagination" aria-label="设备分页">
+        <button type="button" id="previous-page" disabled>上一页</button>
+        <span id="page-label">第 1 页</span>
+        <button type="button" id="next-page" disabled>下一页</button>
+      </nav>
+    </section>
+  </main>
+
+  <div class="error-banner" id="error-banner" role="alert" hidden></div>
+  <script src="/admin/assets/admin.js" defer></script>
+</body>
+</html>

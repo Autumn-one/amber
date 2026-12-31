@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设备历史 - Amber 遥测</title>
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand-row brand-link" href="/admin/">
+      <div class="brand-mark" aria-hidden="true">A</div>
+      <div>
+        <h1>Amber 遥测</h1>
+        <p><span class="status-dot"></span>服务在线</p>
+      </div>
+    </a>
+    <div class="header-actions">
+      <button type="button" id="refresh-button">刷新</button>
+      <a class="button-link" href="/admin/api/export">下载数据库</a>
+      <form method="post" action="/admin/logout">
+        <button type="submit">退出</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <a class="back-link" href="/admin/">&larr; 返回设备列表</a>
+    <section class="device-heading" aria-labelledby="device-code">
+      <span>设备</span>
+      <h2 id="device-code">加载中</h2>
+    </section>
+
+    <section class="table-section history-section" aria-labelledby="history-heading">
+      <div class="table-heading">
+        <div class="heading-copy">
+          <h2 id="history-heading">历史记录</h2>
+          <span id="result-count" aria-live="polite">加载中</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>版本</th>
+              <th>打开时间</th>
+              <th>退出时间</th>
+              <th>运行时长</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="session-rows"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-state" hidden>暂无历史记录</div>
+      <nav class="pagination" aria-label="历史记录分页">
+        <button type="button" id="previous-page" disabled>上一页</button>
+        <span id="page-label">第 1 页</span>
+        <button type="button" id="next-page" disabled>下一页</button>
+      </nav>
+    </section>
+  </main>
+
+  <div class="error-banner" id="error-banner" role="alert" hidden></div>
+  <script src="/admin/assets/device.js" defer></script>
+</body>
+</html>

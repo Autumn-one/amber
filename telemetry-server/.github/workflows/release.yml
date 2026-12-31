@@ -1,0 +1,98 @@
+name: Publish Amber telemetry distribution
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "telemetry-v*"
+
+permissions:
+  contents: write
+
+env:
+  DISTRIBUTION_REPOSITORY: ${{ github.repository }}
+  DISTRIBUTION_TAG: telemetry-latest
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - goos: linux
+            goarch: amd64
+            asset: amber-telemetry-linux-amd64
+          - goos: linux
+            goarch: arm64
+            asset: amber-telemetry-linux-arm64
+          - goos: windows
+            goarch: amd64
+            asset: amber-telemetry-windows-amd64.exe
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.x"
+          cache: true
+      - name: Test
+        run: go test ./...
+      - name: Build ${{ matrix.goos }}/${{ matrix.goarch }}
+        env:
+          CGO_ENABLED: "0"
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          mkdir -p dist
+          go build -trimpath -ldflags "-s -w" -o "dist/${{ matrix.asset }}" .
+          cd dist
+          sha256sum "${{ matrix.asset }}" > "${{ matrix.asset }}.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: |
+            dist/${{ matrix.asset }}
+            dist/${{ matrix.asset }}.sha256
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Add one-command installers
+        run: |
+          cp install.sh dist/amber-telemetry-install.sh
+          cp scripts/install-windows-sync.ps1 dist/amber-telemetry-install-windows-sync.ps1
+      - name: Validate publication credentials
+        run: |
+          [[ -n "$GH_TOKEN" ]]
+          [[ "$DISTRIBUTION_REPOSITORY" == "Autumn-one/amber" ]]
+      - name: Create or update telemetry prerelease
+        run: |
+          assets=(dist/*)
+          if gh release view "$DISTRIBUTION_TAG" --repo "$DISTRIBUTION_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$DISTRIBUTION_TAG" "${assets[@]}" \
+              --clobber --repo "$DISTRIBUTION_REPOSITORY"
+            gh release edit "$DISTRIBUTION_TAG" \
+              --repo "$DISTRIBUTION_REPOSITORY" \
+              --title "Amber Telemetry" \
+              --notes "SQLite telemetry service, web administration, automatic Windows sync, and one-command Linux installation." \
+              --prerelease
+          else
+            gh release create "$DISTRIBUTION_TAG" "${assets[@]}" \
+              --repo "$DISTRIBUTION_REPOSITORY" \
+              --target main \
+              --title "Amber Telemetry" \
+              --notes "SQLite telemetry service, web administration, automatic Windows sync, and one-command Linux installation." \
+              --prerelease
+          fi
+      - name: Print install command
+        run: |
+          echo "curl -fsSL https://github.com/$DISTRIBUTION_REPOSITORY/releases/download/$DISTRIBUTION_TAG/amber-telemetry-install.sh | sudo bash"

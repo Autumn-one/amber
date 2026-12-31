@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amber 遥测登录</title>
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-panel">
+    <div class="brand-mark" aria-hidden="true">A</div>
+    <h1>Amber 遥测</h1>
+    <p class="login-error" id="login-error" role="alert" hidden>访问令牌不正确</p>
+    <form method="post" action="/admin/login" class="login-form">
+      <label for="token">管理令牌</label>
+      <input id="token" name="token" type="password" autocomplete="current-password" required autofocus>
+      <button type="submit" class="primary-button">登录</button>
+    </form>
+  </main>
+  <script src="/admin/assets/login.js" defer></script>
+</body>
+</html>

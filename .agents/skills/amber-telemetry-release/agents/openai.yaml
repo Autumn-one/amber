@@ -1,0 +1,7 @@
+interface:
+  display_name: "Amber Telemetry Release"
+  short_description: "Build, publish, and verify Amber telemetry releases"
+  default_prompt: "Use $amber-telemetry-release to build, publish, and verify the Amber telemetry service."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,47 @@
+{
+    "name": "frontend",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vue-tsc --noEmit && vite build",
+        "build:fast": "vite build",
+        "buildw": "vite build -w",
+        "preview": "vite preview",
+        "test": "node --experimental-strip-types --test tests/*.test.ts"
+    },
+    "dependencies": {
+        "@emmetio/codemirror-plugin": "^1.2.4",
+        "@types/codemirror": "^5.60.18",
+        "codemirror": "^5.65.21",
+        "dompurify": "^3.4.17",
+        "element-plus": "^2.14.4",
+        "highlight.js": "^11.12.0",
+        "marked": "^17.0.6",
+        "pinia": "^3.0.4",
+        "pinia-plugin-persistedstate": "^4.7.1",
+        "validate-color": "^2.2.4",
+        "vue": "^3.5.41",
+        "vue-router": "^4.6.4"
+    },
+    "devDependencies": {
+        "@babel/types": "^7.29.8",
+        "@types/node": "^22.20.1",
+        "@unocss/transformer-variant-group": "^66.8.0",
+        "@vitejs/plugin-vue": "^6.0.8",
+        "jsdom": "^29.1.1",
+        "typescript": "^5.9.3",
+        "typescript-treasure": "^0.0.12",
+        "unocss": "^66.8.0",
+        "unplugin-auto-import": "^19.3.0",
+        "vite": "^8.2.1",
+        "vue-tsc": "^2.2.12"
+    },
+    "overrides": {
+        "brace-expansion@>=2.0.0 <2.1.4": "2.1.4",
+        "defu@<=6.1.4": "6.1.7",
+        "minimatch@>=9.0.0 <9.0.7": "9.0.7",
+        "picomatch@>=4.0.0 <4.0.4": "4.0.5"
+    }
+}
